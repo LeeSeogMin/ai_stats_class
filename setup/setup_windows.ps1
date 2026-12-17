@@ -53,12 +53,12 @@ function Show-Summary($target) {
     foreach ($r in $script:Results) { Write-Host "  $r" }
     Write-Host ''
     if ($script:Failed -eq 0) {
-        Write-Host '모든 설치를 마쳤습니다. 이 화면을 캡처해서 회신해 주세요.' -ForegroundColor Green
+        Write-Host '모든 설치를 마쳤습니다.' -ForegroundColor Green
         Write-Host '다음: 설치가이드 6단계(확장 설치)와 7단계(AI 도구 로그인)를 진행하세요.'
         Write-Host "실습 폴더: $target"
     }
     else {
-        Write-Host "실패한 항목이 $($script:Failed) 개 있습니다. 이 화면을 캡처해서 조교에게 보내 주세요." -ForegroundColor Red
+        Write-Host "실패한 항목이 $($script:Failed) 개 있습니다. 이 화면을 캡처해 수업 1시간 전 조교에게 보여 주세요." -ForegroundColor Red
         Write-Host '스크립트는 여러 번 실행해도 됩니다. 문제를 고친 뒤 다시 실행하세요.'
     }
     try { [Console]::OutputEncoding = $OrigEncoding } catch {}
