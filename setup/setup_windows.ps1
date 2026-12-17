@@ -54,7 +54,7 @@ function Show-Summary($target) {
     Write-Host ''
     if ($script:Failed -eq 0) {
         Write-Host '모든 설치를 마쳤습니다. 이 화면을 캡처해서 회신해 주세요.' -ForegroundColor Green
-        Write-Host 'VS Code 확장 설치와 AI 도구 로그인은 1교시에 함께 합니다.'
+        Write-Host '다음: 설치가이드 6단계(확장 설치)와 7단계(AI 도구 로그인)를 진행하세요.'
         Write-Host "실습 폴더: $target"
     }
     else {
