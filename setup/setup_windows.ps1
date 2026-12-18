@@ -1,6 +1,6 @@
 ﻿# 「AI를 활용한 통계」 특강 — Windows 자동 설치 스크립트
 #
-# 학생이 미리 해 둘 것: VS Code·Git 설치, GitHub 계정 만들기, 실습 저장소 클론(권장 위치 C:\ai_stats)
+# 수강생이 미리 해 둘 것: VS Code·Git 설치, GitHub 계정 만들기, 실습 저장소 클론(권장 위치 C:\ai_stats)
 # 실행 방법: 클론한 폴더의 setup\install_windows.cmd 를 더블클릭
 #
 # 이 스크립트가 하는 일:
@@ -8,7 +8,7 @@
 #   2. uv 설치 → Python 3.12 + 실습 패키지 설치
 #   3. 점검
 # AI 도구(Claude Code·Codex 권장, Copilot 무료 대안)는 VS Code 확장으로 설치한다(.vscode\extensions.json).
-# Claude Code 확장에는 Claude Code가 들어 있어 따로 설치하지 않는다. Git은 학생이 클론 전에 직접 설치한다.
+# Claude Code 확장에는 Claude Code가 들어 있어 따로 설치하지 않는다. Git은 수강생이 클론 전에 직접 설치한다.
 # 이미 설치된 항목은 건너뛴다. 여러 번 실행해도 된다.
 # 관리자 권한은 필요 없다.
 #

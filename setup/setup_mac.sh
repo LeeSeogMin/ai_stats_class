@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 「AI를 활용한 통계」 특강 — macOS 자동 설치 스크립트
 #
-# 학생이 미리 해 둘 것: VS Code·Git 설치, GitHub 계정 만들기, 실습 저장소 클론(권장 위치 ~/ai_stats)
+# 수강생이 미리 해 둘 것: VS Code·Git 설치, GitHub 계정 만들기, 실습 저장소 클론(권장 위치 ~/ai_stats)
 # 실행 방법: 터미널에 `bash ` 를 입력하고 이 파일을 터미널 창으로 끌어다 놓은 뒤 Enter
 #
 # 이 스크립트가 하는 일:
