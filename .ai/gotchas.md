@@ -5,12 +5,12 @@
 ## 실행 결과
 
 - 숫자는 `scripts/run_and_capture.py`로 실행한 로그(`outputs/results/*.log`)에서만 가져온다. 로그가 없는 숫자는 쓰지 않는다.
-- 코드를 고친 뒤에는 다시 실행한다. `python scripts/harness.py`가 낡은 결과를 잡는다.
+- 코드를 고친 뒤에는 다시 실행한다. 하네스(Windows `.venv\Scripts\python.exe scripts\harness.py`, macOS `.venv/bin/python scripts/harness.py`)가 낡은 결과를 잡는다.
 
 ## 환경
 
 - Python은 `.venv` 안의 것만 쓴다 (Windows `.venv\Scripts\python.exe`, macOS `.venv/bin/python`).
-- 패키지 버전을 올리지 않는다. Windows 스마트 앱 컨트롤이 최신 패키지를 막아 import가 실패한다(`.ai/lessons-learned.md` 2026-09-12).
+- 패키지 버전을 올리지 않는다. Windows 스마트 앱 컨트롤이 최신 패키지를 막아 import가 실패한다(`.ai/lessons-learned.md` 참고).
 - 코드는 프로젝트 최상위에서 실행한다. 다른 폴더에서 실행하면 그래프의 한글이 네모(□)로 나온다.
 
 ## 분석

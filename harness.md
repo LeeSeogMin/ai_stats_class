@@ -14,7 +14,7 @@ AI에게 분석을 시키면 이렇게 답하는 경우가 많다.
 
 | 층 | 파일 | 하는 일 |
 |---|---|---|
-| 1층 규칙 | `AGENTS.md` | AI에게 이 폴더의 규칙을 알려 준다. Copilot·Claude Code가 작업 전에 읽는다 |
+| 1층 규칙 | `AGENTS.md` | AI에게 이 폴더의 규칙을 알려 준다. Copilot·Claude Code·Codex가 작업 전에 읽는다 |
 | 2층 기억 | `.ai/gotchas.md`, `.ai/lessons-learned.md`, `.ai/context.md`, `.ai/todo.md` | 같은 실수를 반복하지 않게 하고, 지금 하는 일을 적어 둔다 |
 | 3층 증거 | `scripts/run_and_capture.py`, `scripts/harness.py` | 1·2층을 지켰는지 파일로 확인한다 |
 

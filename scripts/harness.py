@@ -1,7 +1,6 @@
 """
 하네스: 실습 폴더 전체 점검
 ===========================
-basic_DL/scripts/harness.sh를 Windows에서도 돌도록 Python으로 옮겼다.
 
 검사 항목:
   1. 실습 환경 (setup_env.py --check: 패키지·한글 글꼴)

@@ -26,4 +26,4 @@ description: 이 스킬을 언제 쓰는지 한두 문장
 ...
 ```
 
-Claude Code는 이 폴더의 스킬을 자동으로 읽는다. VS Code의 GitHub Copilot도 로컬 세션에서 `.claude/skills/`를 읽는다(VS Code 공식 문서 「Agent Skills」, 2026-10-31 확인). 스킬을 넣은 뒤에는 Claude Code나 VS Code를 다시 시작한다. 스킬이 있다고 AI가 반드시 쓰는 것은 아니므로, 필요하면 "OO 스킬을 써서"라고 이름을 말해 준다.
+Claude Code는 이 폴더의 스킬을 자동으로 읽는다. VS Code의 GitHub Copilot도 로컬 세션에서 `.claude/skills/`를 읽는다. 스킬을 넣은 뒤에는 Claude Code나 VS Code를 다시 시작한다. 스킬이 있다고 AI가 반드시 쓰는 것은 아니므로, 필요하면 "OO 스킬을 써서"라고 이름을 말해 준다.

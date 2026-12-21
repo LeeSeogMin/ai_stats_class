@@ -2,7 +2,6 @@
 실행 증거 게이트 (Execution Evidence Gate)
 ==========================================
 AI가 실행하지 않은 숫자를 답변에 쓰지 못하게 하는 장치다.
-mlops_public/scripts/run_and_capture.py를 이 수업에 맞게 줄였다.
 
 분석 코드(.py)를 실제로 실행하여:
   1. 화면 출력 전체를 로그로 저장          → results/{파일}.log
