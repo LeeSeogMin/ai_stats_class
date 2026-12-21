@@ -64,6 +64,12 @@ AI가 실행하지 않은 숫자를 말하지 못하게 하는 규칙이다. 자
 - 1~5점 척도의 점수 축은 1부터 5까지로 둔다.
 - 그래프에 그린 숫자(평균, 비율, 계수)는 로그에도 출력한다.
 - 답에 그래프 파일 경로를 적는다.
+- 한글 글꼴은 최상위 `matplotlibrc`가 정한다(Windows 맑은 고딕, macOS Apple SD Gothic Neo). 코드에서 글꼴 이름을 하나만 지정하지 않는다. 한쪽 운영체제에서 한글이 깨진다.
+- `sns.set_theme()`, `sns.set()`, `plt.style.use()`는 글꼴 설정을 지운다. 쓰면 그 줄 바로 뒤에 아래 두 줄을 넣는다.
+  - `plt.rcParams["font.sans-serif"] = ["Malgun Gothic", "Apple SD Gothic Neo", "AppleGothic", "NanumGothic", "DejaVu Sans"]`
+  - `plt.rcParams["axes.unicode_minus"] = False`
+- 경고를 끄는 코드(`warnings.filterwarnings("ignore")`)를 넣지 않는다. 한글이 깨졌다는 경고가 가려진다.
+- `run_and_capture.py`가 「실패(그래프 한글 깨짐)」를 보이면 코드를 고쳐 다시 실행한다.
 
 ## 3-3. 회귀분석 결과
 

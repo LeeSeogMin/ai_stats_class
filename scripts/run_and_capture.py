@@ -7,6 +7,7 @@ AI가 실행하지 않은 숫자를 답변에 쓰지 못하게 하는 장치다.
   1. 화면 출력 전체를 로그로 저장          → results/{파일}.log
   2. 소스 코드와 출력의 SHA-256 해시 기록  → results/{파일}.evidence.json
   3. 실행 시각·소요시간·종료코드·Python 버전·운영체제, 이번 실행에서 만든 그림 파일 기록
+  4. 그래프의 한글이 깨졌는지(matplotlib의 'missing from font' 경고) 확인 → 깨졌으면 실패로 기록
 
 답변의 숫자는 반드시 이 로그에서만 가져온다.
 
@@ -39,6 +40,9 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CODE_DIR = PROJECT_ROOT / "outputs" / "code"
+MATPLOTLIBRC = PROJECT_ROOT / "matplotlibrc"
+# matplotlib가 글꼴에 없는 글자(한글)를 그릴 때 내는 경고. 이 문구가 있으면 그림의 한글이 네모로 나온다.
+FONT_MISSING_MARK = "missing from font"
 
 
 def sha256_of_text(text: str) -> str:
@@ -90,6 +94,7 @@ def run_one(py_file: Path, timeout: int) -> dict:
     env["PYTHONUTF8"] = "1"         # Windows에서도 한글 출력을 UTF-8로 받는다
     env["PYTHONIOENCODING"] = "utf-8"
     env["MPLBACKEND"] = "Agg"       # plt.show()가 창을 띄워 멈추지 않게 한다
+    env["MATPLOTLIBRC"] = str(MATPLOTLIBRC)  # 실행 위치와 상관없이 한글 글꼴 설정을 읽는다
 
     try:
         # 프로젝트 최상위에서 실행한다: matplotlibrc(한글 글꼴)와 data/ 상대 경로가 맞는다.
@@ -117,6 +122,7 @@ def run_one(py_file: Path, timeout: int) -> dict:
             stderr = stderr.decode("utf-8", "replace")
 
     duration = round(time.perf_counter() - started, 2)
+    korean_font_ok = FONT_MISSING_MARK not in stderr
     combined = (
         f"$ python {rel(py_file)}\n\n=== 화면 출력(STDOUT) ===\n{stdout}\n"
         f"=== 오류·경고(STDERR) ===\n{stderr}"
@@ -134,7 +140,8 @@ def run_one(py_file: Path, timeout: int) -> dict:
         "duration_sec": duration,
         "exit_code": exit_code,
         "timed_out": timed_out,
-        "success": exit_code == 0,
+        "success": exit_code == 0 and korean_font_ok,
+        "korean_font_ok": korean_font_ok,
         "python_version": sys.version.split()[0],
         "python_executable": sys.executable,
         "platform": platform.platform(),
@@ -160,6 +167,9 @@ def verify(files: list[Path]) -> int:
         current = sha256_of_text(py_file.read_text(encoding="utf-8"))
         if current != ev["source_sha256"]:
             print(f"  [낡은 결과] {rel(py_file)} — 로그를 만든 뒤 코드가 바뀜. 다시 실행 필요")
+            problems += 1
+        elif ev.get("korean_font_ok") is False:
+            print(f"  [한글 깨짐] {rel(py_file)} — 그래프의 한글 글꼴이 없음. 코드를 고쳐 다시 실행 필요")
             problems += 1
         elif not ev.get("success"):
             print(f"  [실패한 실행] {rel(py_file)} — 종료코드 {ev.get('exit_code')}")
@@ -197,10 +207,20 @@ def main() -> int:
     for py_file in files:
         print(f"▶ {rel(py_file)} 실행 중...")
         ev = run_one(py_file, args.timeout)
-        status = "성공" if ev["success"] else f"실패(종료코드 {ev['exit_code']})"
+        if ev["success"]:
+            status = "성공"
+        elif ev["exit_code"] == 0:
+            status = "실패(그래프 한글 깨짐)"
+        else:
+            status = f"실패(종료코드 {ev['exit_code']})"
         print(f"  [{status}] {ev['duration_sec']}초 → {ev['output_log']}")
         for f in ev["created_files"]:
             print(f"    만든 파일: {f}")
+        if not ev["korean_font_ok"]:
+            print("    그래프의 한글이 네모로 나옵니다. sns.set_theme()이나 plt.style.use()가 글꼴 설정을 덮어썼을 수 있습니다.")
+            print("    그 줄 바로 뒤에 아래 두 줄을 넣고 다시 실행하세요.")
+            print('    plt.rcParams["font.sans-serif"] = ["Malgun Gothic", "Apple SD Gothic Neo", "AppleGothic", "NanumGothic", "DejaVu Sans"]')
+            print('    plt.rcParams["axes.unicode_minus"] = False')
         all_ok = all_ok and ev["success"]
 
     print("\n답변의 숫자는 위 .log 파일에서만 가져올 것.")

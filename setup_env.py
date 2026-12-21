@@ -74,8 +74,20 @@ for m in mods:
 import matplotlib
 matplotlib.use("Agg")
 from matplotlib import font_manager as fm
+import io
+import warnings
+import matplotlib.pyplot as plt
+
 font = fm.findfont(fm.FontProperties(family=["sans-serif"]))
-if "DejaVu" in font:
+# 글꼴 이름만 보지 않고 한글을 실제로 그려 보아, 빠진 글자 경고가 나오는지 확인한다.
+with warnings.catch_warnings(record=True) as caught:
+    warnings.simplefilter("always")
+    fig, ax = plt.subplots()
+    ax.set_title("한글 그래프 점검 -1")
+    fig.savefig(io.BytesIO(), format="png")
+    plt.close(fig)
+missing = [w for w in caught if "missing from font" in str(w.message)]
+if missing or "DejaVu" in font:
     failed.append("korean-font")
     print(f"FAIL 한글 글꼴: 찾지 못함 ({font}) - 그래프의 한글이 네모로 보일 수 있습니다")
 else:
@@ -84,7 +96,9 @@ else:
 raise SystemExit(1 if failed else 0)
 """
     # matplotlibrc는 현재 폴더에서 읽으므로 이 폴더를 작업 폴더로 지정한다.
-    result = subprocess.call([str(python_exe), "-c", code], cwd=str(ROOT))
+    env = dict(os.environ)
+    env["MATPLOTLIBRC"] = str(ROOT / "matplotlibrc")
+    result = subprocess.call([str(python_exe), "-c", code], cwd=str(ROOT), env=env)
     if result == 0:
         print("\n모든 점검을 통과했습니다.")
     else:

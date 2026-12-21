@@ -12,6 +12,7 @@
 - Python은 `.venv` 안의 것만 쓴다 (Windows `.venv\Scripts\python.exe`, macOS `.venv/bin/python`).
 - 패키지 버전을 올리지 않는다. Windows 스마트 앱 컨트롤이 최신 패키지를 막아 import가 실패한다(`.ai/lessons-learned.md` 참고).
 - 코드는 프로젝트 최상위에서 실행한다. 다른 폴더에서 실행하면 그래프의 한글이 네모(□)로 나온다.
+- `sns.set_theme()`·`plt.style.use()`를 쓰면 그래프의 한글이 네모로 나온다. 바로 뒤에 한글 글꼴 두 줄을 다시 넣는다(`AGENTS.md` 3-2).
 
 ## 분석
 
