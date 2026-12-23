@@ -44,13 +44,14 @@
 
 ### 1.3 설치하기
 
-1. 인터넷 주소창에 `antigravity.google/download` 입력
-2. 목록에서 **Antigravity IDE**를 찾음
-   - 주의: 「Antigravity App」이 아니라 「Antigravity **IDE**」
-3. Windows용 `Antigravity IDE.exe` 내려받기(보통 노트북은 x64)
-4. 다운로드 폴더에서 `Antigravity IDE.exe` 더블클릭
-5. 설치 화면은 기본값 그대로 「다음」 → 「설치」 → 「마침」
+1. 아래 주소를 클릭 → 설치 파일 `Antigravity IDE.exe`가 바로 내려받아짐
+   - **보통 노트북(x64)**: [Antigravity IDE 내려받기](https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.10.0-5643617398816768/windows-x64/Antigravity%20IDE.exe)
+   - ARM 노트북(스냅드래곤): [ARM용 내려받기](https://edgedl.me.gvt1.com/edgedl/release2/j0qc3/antigravity/stable/2.10.0-5643617398816768/windows-arm64/Antigravity%20IDE.exe)
+2. 다운로드 폴더에서 `Antigravity IDE.exe` 더블클릭
+3. 설치 화면은 기본값 그대로 「다음」 → 「설치」 → 「마침」
 
+- 위 주소가 안 열리면: [antigravity.google/download](https://antigravity.google/download/#antigravity-ide)에서 직접 받기
+  - 주의: 「Antigravity App」이 아니라 「Antigravity **IDE**」
 - 화면 문구는 버전에 따라 조금 다를 수 있음. 모르면 손 들기
 
 ### 1.4 처음 켜고 로그인하기
