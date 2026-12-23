@@ -1,6 +1,6 @@
 # 「AI를 활용한 통계」 실습 폴더 — 에이전트 규칙
 
-이 파일이 규칙의 정본이다. GitHub Copilot, Claude Code, Codex 모두 작업 전에 이 파일을 먼저 읽는다.
+이 파일이 규칙의 정본이다. GitHub Copilot, Claude Code, Codex, Antigravity 모두 작업 전에 이 파일을 먼저 읽는다.
 
 이 폴더는 AI와 통계를 처음 배우는 성인 학습자(직장인, 사회복지학과 수강생 다수)의 실습 폴더다.
 수강생은 한국어로 질문하고, 에이전트가 Python 코드를 작성·실행해 결과를 보여 준다.
