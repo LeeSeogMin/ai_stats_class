@@ -1,0 +1,16 @@
+{
+  "file": "outputs/code/쉬운_종합실습.py",
+  "started_at": "2026-12-27T23:21:12.405975+09:00",
+  "duration_sec": 2.27,
+  "exit_code": 0,
+  "timed_out": false,
+  "success": true,
+  "korean_font_ok": true,
+  "python_version": "3.12.11",
+  "python_executable": "/Users/callii/Documents/class/2026-2/ai_stats_class/.venv/bin/python",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "source_sha256": "46eddaeaa331b1950dbfe4f2fb8c582291822c9c25a92ef8111b47f68aaff344",
+  "output_sha256": "664b1f2c6df65eb86fea7c8dfee5d17952bf592b2598d01bc36d5b22e1b7f7df",
+  "output_log": "outputs/results/쉬운_종합실습.log",
+  "created_files": []
+}
