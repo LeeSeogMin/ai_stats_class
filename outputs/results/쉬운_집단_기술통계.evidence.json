@@ -1,0 +1,16 @@
+{
+  "file": "outputs/code/쉬운_집단_기술통계.py",
+  "started_at": "2026-12-28T10:03:16.401600+09:00",
+  "duration_sec": 1.2,
+  "exit_code": 0,
+  "timed_out": false,
+  "success": true,
+  "korean_font_ok": true,
+  "python_version": "3.12.11",
+  "python_executable": "/Users/callii/Documents/class/2026-2/ai_stats_class/.venv/bin/python",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "source_sha256": "9a67c34648aa940c9c325bbe3f1e1258df6dc5b59ee4c7a03ee5aaaddbc9cedf",
+  "output_sha256": "de2a09e84a43cf3de69b372d94b1c78aa2b800ad4275536cc469c942eeddce19",
+  "output_log": "outputs/results/쉬운_집단_기술통계.log",
+  "created_files": []
+}
