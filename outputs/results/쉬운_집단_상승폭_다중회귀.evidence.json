@@ -1,0 +1,18 @@
+{
+  "file": "outputs/code/쉬운_집단_상승폭_다중회귀.py",
+  "started_at": "2026-12-28T15:31:02.906222+09:00",
+  "duration_sec": 1.16,
+  "exit_code": 0,
+  "timed_out": false,
+  "success": true,
+  "korean_font_ok": true,
+  "python_version": "3.12.11",
+  "python_executable": "/Users/callii/Documents/class/2026-2/ai_stats_class/.venv/bin/python",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "source_sha256": "d2053bbdf83fd26a096a73d67cad98661b5dd3d59fbfa6db87a3bd08b6547d04",
+  "output_sha256": "379f5f08b9f1107976bea41bb3b4fe1f66c144d652eb8d156b2a80f1fe29513c",
+  "output_log": "outputs/results/쉬운_집단_상승폭_다중회귀.log",
+  "created_files": [
+    "outputs/results/쉬운_집단_상승폭_다중회귀.png"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "file": "outputs/code/쉬운_출석_상승폭_회귀.py",
+  "started_at": "2026-12-28T15:18:06.740589+09:00",
+  "duration_sec": 1.06,
+  "exit_code": 0,
+  "timed_out": false,
+  "success": true,
+  "korean_font_ok": true,
+  "python_version": "3.12.11",
+  "python_executable": "/Users/callii/Documents/class/2026-2/ai_stats_class/.venv/bin/python",
+  "platform": "macOS-27.3-arm64-arm-64bit",
+  "source_sha256": "806a62848d03a18fcc4e393dcb3823df4d1670a640c52fa474907b229f3f9d3c",
+  "output_sha256": "65d22f36528e67d28c4e1a258d6dde8fff47d347278ebbf87e84b02fe7aac22f",
+  "output_log": "outputs/results/쉬운_출석_상승폭_회귀.log",
+  "created_files": [
+    "outputs/results/쉬운_출석_상승폭_회귀.png"
+  ]
+}
